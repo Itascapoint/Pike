@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  pike-island:
+    build: .
+    ports:
+      - "8050:8050"
+    environment:
+      - DATABASE_URL=postgresql://pike_user:pike_password@postgres:5432/pike_island
+      - DEBUG=False
+    depends_on:
+      - postgres
+    volumes:
+      - ./uploads:/app/uploads
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=pike_island
+      - POSTGRES_USER=pike_user
+      - POSTGRES_PASSWORD=pike_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./ssl:/etc/nginx/ssl
+    depends_on:
+      - pike-island
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  default:
+    driver: bridge

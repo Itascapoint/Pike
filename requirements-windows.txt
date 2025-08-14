@@ -1,0 +1,18 @@
+# Windows-compatible requirements for offline mode
+# Uses pre-compiled wheels to avoid compilation issues
+
+# Web Framework - Plotly Dash
+dash>=2.14.0
+plotly>=5.17.0
+dash-bootstrap-components>=1.4.0
+
+# Data Processing - Use compatible versions
+pandas>=2.0.0
+numpy>=1.24.0
+openpyxl>=3.1.0
+
+# File Processing
+python-dotenv>=1.0.0
+
+# Data Validation
+pydantic>=2.4.0
