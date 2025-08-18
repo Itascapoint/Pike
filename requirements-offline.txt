@@ -1,0 +1,14 @@
+# Pike Island - Offline Mode Requirements
+# Simplified requirements for Windows compatibility
+
+# Core web framework
+dash
+plotly
+dash-bootstrap-components
+
+# Data processing
+pandas
+openpyxl  # For Excel export
+
+# Optional but useful
+python-dateutil

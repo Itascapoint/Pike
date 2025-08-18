@@ -1,9 +1,0 @@
-# Most basic requirements - should install on any system
-# No specific versions to get latest compatible wheels
-
-dash
-plotly
-dash-bootstrap-components
-pandas
-openpyxl
-python-dotenv

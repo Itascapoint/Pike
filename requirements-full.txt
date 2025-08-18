@@ -1,0 +1,35 @@
+# Pike Island - Full Version Requirements
+# Complete requirements including database support
+
+# Core web framework
+dash
+plotly
+dash-bootstrap-components
+
+# Database
+psycopg2-binary
+sqlalchemy
+
+# Data processing
+pandas
+numpy
+openpyxl  # Excel support
+python-dateutil
+
+# ServiceNow integration
+pysnow
+
+# Azure integration
+azure-identity
+azure-mgmt-compute
+azure-mgmt-network
+azure-mgmt-resource
+
+# Logging and monitoring
+python-dotenv
+colorama  # Colored terminal output
+
+# Development tools (optional)
+black  # Code formatting
+flake8  # Linting
+pytest  # Testing
